@@ -174,3 +174,167 @@
 2026-11-25 22:58:34,807 | INFO | ETL finalizado correctamente
 2026-11-25 22:58:34,807 | INFO | Tiempo de ejecucion: 5.74 segundos
 2026-11-25 22:58:34,808 | INFO | ========== FIN DEL ETL ==========
+2026-12-01 18:15:22,089 | INFO | ========== INICIO DEL ETL ==========
+2026-12-01 18:15:22,169 | INFO | Conexion exitosa con PostgreSQL
+2026-12-01 18:15:22,207 | INFO | --- EXTRACCION ---
+2026-12-01 18:15:22,207 | INFO | Puntos extraidos: 30
+2026-12-01 18:15:22,208 | INFO | Retiros extraidos: 1001
+2026-12-01 18:15:22,220 | INFO | --- TRANSFORMACION ---
+2026-12-01 18:15:22,220 | INFO | Puntos validos: 30
+2026-12-01 18:15:22,221 | INFO | Puntos rechazados: 0
+2026-12-01 18:15:22,221 | INFO | Retiros validos: 1001
+2026-12-01 18:15:22,221 | INFO | Retiros rechazados: 0
+2026-12-01 18:15:32,486 | ERROR | Error durante el ETL: ServerSelectionTimeoutError
+2026-12-01 18:15:32,487 | INFO | Tiempo de ejecucion: 10.40 segundos
+2026-12-01 18:15:32,488 | INFO | ========== FIN DEL ETL ==========
+2026-12-01 18:20:28,397 | INFO | ========== INICIO DEL ETL ==========
+2026-12-01 18:20:28,454 | INFO | Conexion exitosa con PostgreSQL
+2026-12-01 18:20:28,476 | INFO | --- EXTRACCION ---
+2026-12-01 18:20:28,476 | INFO | Puntos extraidos: 30
+2026-12-01 18:20:28,477 | INFO | Retiros extraidos: 1001
+2026-12-01 18:20:28,487 | INFO | --- TRANSFORMACION ---
+2026-12-01 18:20:28,488 | INFO | Puntos validos: 30
+2026-12-01 18:20:28,488 | INFO | Puntos rechazados: 0
+2026-12-01 18:20:28,489 | INFO | Retiros validos: 1001
+2026-12-01 18:20:28,489 | INFO | Retiros rechazados: 0
+2026-12-01 18:20:30,268 | INFO | Conexion exitosa con MongoDB Atlas
+2026-12-01 18:20:30,269 | INFO | --- CREACION DE INDICES ---
+2026-12-01 18:20:30,419 | INFO | --- CARGA EN MONGODB ---
+2026-12-01 18:20:30,495 | INFO | Coleccion: puntos_limpios
+2026-12-01 18:20:30,496 | INFO | Documentos procesados: 30
+2026-12-01 18:20:30,496 | INFO | Documentos insertados: 0
+2026-12-01 18:20:30,497 | INFO | Documentos encontrados: 30
+2026-12-01 18:20:30,497 | INFO | Documentos modificados: 0
+2026-12-01 18:20:31,971 | INFO | Coleccion: retiros
+2026-12-01 18:20:31,971 | INFO | Documentos procesados: 1001
+2026-12-01 18:20:31,971 | INFO | Documentos insertados: 0
+2026-12-01 18:20:31,972 | INFO | Documentos encontrados: 1001
+2026-12-01 18:20:31,972 | INFO | Documentos modificados: 0
+2026-12-01 18:20:31,973 | INFO | --- CONTEO FINAL ---
+2026-12-01 18:20:32,799 | INFO | Total puntos limpios: 30
+2026-12-01 18:20:33,800 | INFO | Total retiros: 1001
+2026-12-01 18:20:33,801 | INFO | --- CONCILIACION DE DATOS ---
+2026-12-01 18:20:33,937 | INFO | PostgreSQL - Puntos: 30
+2026-12-01 18:20:33,938 | INFO | MongoDB - Puntos: 30
+2026-12-01 18:20:33,938 | INFO | Diferencia puntos: 0
+2026-12-01 18:20:33,938 | INFO | PostgreSQL - Retiros: 1001
+2026-12-01 18:20:33,938 | INFO | MongoDB - Retiros: 1001
+2026-12-01 18:20:33,938 | INFO | Diferencia retiros: 0
+2026-12-01 18:20:33,939 | INFO | Conciliacion de conteos exitosa
+2026-12-01 18:20:34,211 | INFO | --- VERIFICACION DE IDENTIFICADORES ---
+2026-12-01 18:20:34,212 | INFO | Puntos faltantes: 0
+2026-12-01 18:20:34,212 | INFO | Retiros faltantes: 0
+2026-12-01 18:20:34,212 | INFO | Puntos sobrantes: 0
+2026-12-01 18:20:34,213 | INFO | Retiros sobrantes: 0
+2026-12-01 18:20:34,350 | INFO | --- INTEGRIDAD REFERENCIAL ---
+2026-12-01 18:20:34,350 | INFO | Retiros huerfanos: 0
+2026-12-01 18:20:34,421 | INFO | --- CONCILIACION DE KILOGRAMOS ---
+2026-12-01 18:20:34,422 | INFO | Total kg PostgreSQL: 99700.42
+2026-12-01 18:20:34,422 | INFO | Total kg MongoDB: 99700.42
+2026-12-01 18:20:34,422 | INFO | Diferencia kg: 0.00
+2026-12-01 18:20:34,422 | INFO | Todas las verificaciones fueron exitosas
+2026-12-01 18:20:34,491 | INFO | ETL finalizado correctamente
+2026-12-01 18:20:34,491 | INFO | Tiempo de ejecucion: 6.09 segundos
+2026-12-01 18:20:34,492 | INFO | ========== FIN DEL ETL ==========
+2026-12-01 18:22:45,478 | INFO | ========== INICIO DEL ETL ==========
+2026-12-01 18:22:45,529 | INFO | Conexion exitosa con PostgreSQL
+2026-12-01 18:22:45,552 | INFO | --- EXTRACCION ---
+2026-12-01 18:22:45,552 | INFO | Puntos extraidos: 30
+2026-12-01 18:22:45,553 | INFO | Retiros extraidos: 1001
+2026-12-01 18:22:45,562 | INFO | --- TRANSFORMACION ---
+2026-12-01 18:22:45,562 | INFO | Puntos validos: 30
+2026-12-01 18:22:45,563 | INFO | Puntos rechazados: 0
+2026-12-01 18:22:45,563 | INFO | Retiros validos: 1001
+2026-12-01 18:22:45,563 | INFO | Retiros rechazados: 0
+2026-12-01 18:22:46,619 | INFO | Conexion exitosa con MongoDB Atlas
+2026-12-01 18:22:46,619 | INFO | --- CREACION DE INDICES ---
+2026-12-01 18:22:46,768 | INFO | --- CARGA EN MONGODB ---
+2026-12-01 18:22:46,843 | INFO | Coleccion: puntos_limpios
+2026-12-01 18:22:46,843 | INFO | Documentos procesados: 30
+2026-12-01 18:22:46,844 | INFO | Documentos insertados: 0
+2026-12-01 18:22:46,844 | INFO | Documentos encontrados: 30
+2026-12-01 18:22:46,844 | INFO | Documentos modificados: 0
+2026-12-01 18:22:49,661 | INFO | Coleccion: retiros
+2026-12-01 18:22:49,661 | INFO | Documentos procesados: 1001
+2026-12-01 18:22:49,662 | INFO | Documentos insertados: 0
+2026-12-01 18:22:49,662 | INFO | Documentos encontrados: 1001
+2026-12-01 18:22:49,663 | INFO | Documentos modificados: 0
+2026-12-01 18:22:49,664 | INFO | --- CONTEO FINAL ---
+2026-12-01 18:22:49,732 | INFO | Total puntos limpios: 30
+2026-12-01 18:22:49,802 | INFO | Total retiros: 1001
+2026-12-01 18:22:49,803 | INFO | --- CONCILIACION DE DATOS ---
+2026-12-01 18:22:49,943 | INFO | PostgreSQL - Puntos: 30
+2026-12-01 18:22:49,943 | INFO | MongoDB - Puntos: 30
+2026-12-01 18:22:49,943 | INFO | Diferencia puntos: 0
+2026-12-01 18:22:49,944 | INFO | PostgreSQL - Retiros: 1001
+2026-12-01 18:22:49,944 | INFO | MongoDB - Retiros: 1001
+2026-12-01 18:22:49,944 | INFO | Diferencia retiros: 0
+2026-12-01 18:22:49,945 | INFO | Conciliacion de conteos exitosa
+2026-12-01 18:22:50,220 | INFO | --- VERIFICACION DE IDENTIFICADORES ---
+2026-12-01 18:22:50,220 | INFO | Puntos faltantes: 0
+2026-12-01 18:22:50,220 | INFO | Retiros faltantes: 0
+2026-12-01 18:22:50,220 | INFO | Puntos sobrantes: 0
+2026-12-01 18:22:50,221 | INFO | Retiros sobrantes: 0
+2026-12-01 18:22:50,359 | INFO | --- INTEGRIDAD REFERENCIAL ---
+2026-12-01 18:22:50,359 | INFO | Retiros huerfanos: 0
+2026-12-01 18:22:50,429 | INFO | --- CONCILIACION DE KILOGRAMOS ---
+2026-12-01 18:22:50,429 | INFO | Total kg PostgreSQL: 99700.42
+2026-12-01 18:22:50,429 | INFO | Total kg MongoDB: 99700.42
+2026-12-01 18:22:50,430 | INFO | Diferencia kg: 0.00
+2026-12-01 18:22:50,430 | INFO | Todas las verificaciones fueron exitosas
+2026-12-01 18:22:50,500 | INFO | ETL finalizado correctamente
+2026-12-01 18:22:50,501 | INFO | Tiempo de ejecucion: 5.02 segundos
+2026-12-01 18:22:50,501 | INFO | ========== FIN DEL ETL ==========
+2026-12-01 18:50:45,139 | INFO | ========== INICIO DEL ETL ==========
+2026-12-01 18:50:45,191 | INFO | Conexion exitosa con PostgreSQL
+2026-12-01 18:50:45,191 | INFO | Nivel de aislamiento: REPEATABLE READ
+2026-12-01 18:50:45,192 | INFO | Transaccion de solo lectura
+2026-12-01 18:50:45,198 | INFO | Aislamiento efectivo: repeatable read
+2026-12-01 18:50:45,198 | INFO | Solo lectura: on
+2026-12-01 18:50:45,224 | INFO | --- EXTRACCION ---
+2026-12-01 18:50:45,225 | INFO | Puntos extraidos: 30
+2026-12-01 18:50:45,225 | INFO | Retiros extraidos: 1001
+2026-12-01 18:50:45,236 | INFO | --- TRANSFORMACION ---
+2026-12-01 18:50:45,237 | INFO | Puntos validos: 30
+2026-12-01 18:50:45,237 | INFO | Puntos rechazados: 0
+2026-12-01 18:50:45,237 | INFO | Retiros validos: 1001
+2026-12-01 18:50:45,237 | INFO | Retiros rechazados: 0
+2026-12-01 18:50:46,738 | INFO | Conexion exitosa con MongoDB Atlas
+2026-12-01 18:50:46,739 | INFO | --- CREACION DE INDICES ---
+2026-12-01 18:50:46,879 | INFO | --- CARGA EN MONGODB ---
+2026-12-01 18:50:46,951 | INFO | Coleccion: puntos_limpios
+2026-12-01 18:50:46,952 | INFO | Documentos procesados: 30
+2026-12-01 18:50:46,953 | INFO | Documentos insertados: 0
+2026-12-01 18:50:46,954 | INFO | Documentos encontrados: 30
+2026-12-01 18:50:46,954 | INFO | Documentos modificados: 0
+2026-12-01 18:50:49,454 | INFO | Coleccion: retiros
+2026-12-01 18:50:49,455 | INFO | Documentos procesados: 1001
+2026-12-01 18:50:49,456 | INFO | Documentos insertados: 0
+2026-12-01 18:50:49,456 | INFO | Documentos encontrados: 1001
+2026-12-01 18:50:49,457 | INFO | Documentos modificados: 0
+2026-12-01 18:50:49,458 | INFO | --- CONTEO FINAL ---
+2026-12-01 18:50:49,523 | INFO | Total puntos limpios: 30
+2026-12-01 18:50:49,588 | INFO | Total retiros: 1001
+2026-12-01 18:50:49,588 | INFO | --- CONCILIACION DE DATOS ---
+2026-12-01 18:50:49,718 | INFO | PostgreSQL - Puntos: 30
+2026-12-01 18:50:49,718 | INFO | MongoDB - Puntos: 30
+2026-12-01 18:50:49,718 | INFO | Diferencia puntos: 0
+2026-12-01 18:50:49,719 | INFO | PostgreSQL - Retiros: 1001
+2026-12-01 18:50:49,719 | INFO | MongoDB - Retiros: 1001
+2026-12-01 18:50:49,719 | INFO | Diferencia retiros: 0
+2026-12-01 18:50:49,719 | INFO | Conciliacion de conteos exitosa
+2026-12-01 18:50:49,984 | INFO | --- VERIFICACION DE IDENTIFICADORES ---
+2026-12-01 18:50:49,985 | INFO | Puntos faltantes: 0
+2026-12-01 18:50:49,986 | INFO | Retiros faltantes: 0
+2026-12-01 18:50:49,986 | INFO | Puntos sobrantes: 0
+2026-12-01 18:50:49,987 | INFO | Retiros sobrantes: 0
+2026-12-01 18:50:50,116 | INFO | --- INTEGRIDAD REFERENCIAL ---
+2026-12-01 18:50:50,116 | INFO | Retiros huerfanos: 0
+2026-12-01 18:50:50,183 | INFO | --- CONCILIACION DE KILOGRAMOS ---
+2026-12-01 18:50:50,184 | INFO | Total kg PostgreSQL: 99700.42
+2026-12-01 18:50:50,184 | INFO | Total kg MongoDB: 99700.42
+2026-12-01 18:50:50,185 | INFO | Diferencia kg: 0.00
+2026-12-01 18:50:50,186 | INFO | Todas las verificaciones fueron exitosas
+2026-12-01 18:50:50,250 | INFO | ETL finalizado correctamente
+2026-12-01 18:50:50,251 | INFO | Tiempo de ejecucion: 5.11 segundos
+2026-12-01 18:50:50,251 | INFO | ========== FIN DEL ETL ==========

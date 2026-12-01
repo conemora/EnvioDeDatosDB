@@ -8,11 +8,14 @@ from datetime import datetime, timezone
 from bson.decimal128 import Decimal128
 from decimal import Decimal
 
-from psycopg.rows import dict_row
+
 from pymongo import MongoClient, UpdateOne
+from pymongo import MongoClient
 
 import psycopg
-from pymongo import MongoClient
+from psycopg.rows import dict_row
+from psycopg import IsolationLevel
+
 from dotenv import load_dotenv
 
 # Cargar las variables de entorno
@@ -419,19 +422,27 @@ def verificar_kilogramos(db, retiros):
 
 # Programa principal
 def main():
-
     inicio = time.perf_counter()
-
     logger.info("========== INICIO DEL ETL ==========")
 
     try:
-
-        # EXTRACCION
         with conectar_postgresql() as pg:
-
+            pg.isolation_level = IsolationLevel.REPEATABLE_READ
             pg.read_only = True
 
             logger.info("Conexion exitosa con PostgreSQL")
+            logger.info("Nivel de aislamiento: REPEATABLE READ")
+            logger.info("Transaccion de solo lectura")
+
+            with pg.cursor() as cursor:
+                cursor.execute("SHOW transaction_isolation;")
+                aislamiento = cursor.fetchone()[0]
+
+                cursor.execute("SHOW transaction_read_only;")
+                solo_lectura = cursor.fetchone()[0]
+
+                logger.info("Aislamiento efectivo: %s", aislamiento)
+                logger.info("Solo lectura: %s", solo_lectura)
 
             puntos = extraer_puntos_limpios(pg)
             retiros = extraer_retiros(pg)

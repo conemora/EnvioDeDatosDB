@@ -1,0 +1,185 @@
+use('ecoruta_lab');
+
+// Kilogramos por material
+db.retiros.aggregate([
+    {
+        $match: {
+            estado: "validado"
+        }
+    },
+    {
+        $group: {
+            _id: "$material",
+            kg_total: { $sum: "$kg" },
+            retiros: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            kg_total: -1
+        }
+    }
+]);
+
+({
+    total_puntos: db.puntos_limpios.countDocuments({}),
+    total_retiros: db.retiros.countDocuments({})
+});
+
+use('ecoruta_lab');
+
+// Kilogramos por comuna
+db.retiros.aggregate([
+    {
+        $lookup: {
+            from: "puntos_limpios",
+            localField: "punto_id",
+            foreignField: "punto_id",
+            as: "punto"
+        }
+    },
+    {
+        $unwind: "$punto"
+    },
+    {
+        $group: {
+            _id: "$punto.comuna",
+            kg_total: { $sum: "$kg" },
+            retiros: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            kg_total: -1
+        }
+    }
+]);
+use('ecoruta_lab');
+
+// Consultar retiros observados
+db.retiros.find(
+    { estado: "observado" },
+    {
+        _id: 0,
+        retiro_id: 1,
+        punto_id: 1,
+        kg: 1
+    }
+);
+// Cantidad de retiros observados
+db.retiros.countDocuments({
+    estado: "observado"
+});
+use('ecoruta_lab');
+
+// Últimos cinco retiros
+db.retiros.find()
+    .sort({ fecha_retiro: -1 })
+    .limit(5);
+    // Últimos cinco retiros con proyección
+db.retiros.find(
+    {},
+    {
+        _id: 0,
+        retiro_id: 1,
+        punto_id: 1,
+        fecha_retiro: 1,
+        material: 1,
+        kg: 1,
+        estado: 1
+    }
+)
+.sort({ fecha_retiro: -1, retiro_id: 1 })
+.limit(5);
+
+use('ecoruta_lab');
+
+// Resumen general MongoDB
+db.retiros.aggregate([
+    {
+        $group: {
+            _id: null,
+            total_retiros: { $sum: 1 },
+            total_kg: { $sum: "$kg" },
+
+            validados: {
+                $sum: {
+                    $cond: [
+                        { $eq: ["$estado", "validado"] },
+                        1, 0
+                    ]
+                }
+            },
+
+            observados: {
+                $sum: {
+                    $cond: [
+                        { $eq: ["$estado", "observado"] },
+                        1, 0
+                    ]
+                }
+            },
+
+            recibidos: {
+                $sum: {
+                    $cond: [
+                        { $eq: ["$estado", "recibido"] },
+                        1, 0
+                    ]
+                }
+            }
+        }
+    },
+    {
+        $project: { _id: 0 }
+    }
+]);
+
+ // Buscar puntos limpios duplicados
+db.puntos_limpios.aggregate([
+    {
+        $group: {
+            _id: "$punto_id",
+            cantidad: { $sum: 1 }
+        }
+    },
+    {
+        $match: {
+            cantidad: { $gt: 1 }
+        }
+    }
+]);
+
+// Buscar retiros duplicados
+db.retiros.aggregate([
+    {
+        $group: {
+            _id: "$retiro_id",
+            cantidad: { $sum: 1 }
+        }
+    },
+    {
+        $match: {
+            cantidad: { $gt: 1 }
+        }
+    }
+]);
+
+// Buscar retiros sin punto limpio asociado
+use('ecoruta_lab');
+
+db.retiros.aggregate([
+    {
+        $lookup: {
+            from: "puntos_limpios",
+            localField: "punto_id",
+            foreignField: "punto_id",
+            as: "punto"
+        }
+    },
+    {
+        $match: {
+            punto: { $size: 0 }
+        }
+    }
+]);
